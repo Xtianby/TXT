@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; /* Modern Blue */
+            --accent: #10b981;  /* Emerald Green */
+            --bg: #ffffff;
+            --text: #1f2937;
+            --light-grey: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; }
+
+        /* Navigation */
+        nav { position: fixed; width: 100%; background: rgba(255,255,255,0.9); padding: 1rem; display: flex; justify-content: space-around; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav a { text-decoration: none; color: var(--text); font-weight: 700; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        header { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--light-grey); padding: 20px; }
+        h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .tagline { font-size: 1.5rem; color: #6b7280; margin-bottom: 2rem; }
+        .cta-btn { padding: 1rem 2rem; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
+        .cta-btn:hover { transform: scale(1.05); background: #1d4ed8; }
+
+        /* Sections */
+        section { padding: 80px 20px; max-width: 1100px; margin: auto; }
+        h2 { text-align: center; margin-bottom: 3rem; font-size: 2.5rem; }
+
+        /* Projects Grid */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; transition: 0.3s; background: white; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-content { padding: 1.5rem; }
+        .card-link { color: var(--primary); font-weight: bold; text-decoration: none; display: inline-block; margin-top: 1rem; }
+
+        /* Contact Form */
+        form { display: flex; flex-direction: column; gap: 1rem; max-width: 600px; margin: auto; }
+        input, textarea { padding: 1rem; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        form button { background: var(--accent); color: white; padding: 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Socials & Footer */
+        .socials { text-align: center; margin-top: 2rem; }
+        .socials a { margin: 0 10px; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+        .cv-link { display: block; text-align: center; margin-top: 20px; color: var(--primary); }
+
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Hi, I'm [Okonkwo Christian Chikelue]</h1>
+        <p class="tagline">Creative Developer & Problem Solver</p>
+        <a href="#projects" class="cta-btn">View My Work</a>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am a passionate developer specializing in building clean, functional, and user-friendly websites. My goal is to bridge the gap between complex logic and elegant design.</p>
+        <!-- Replace 'OKONKWO_CHRISTIAN_CHIKELUE_CV 010925.pdf' with your actual file name -->
+        <a href="resume.pdf" class="cv-link" target="_blank">📄 Download My Resume (PDF)</a>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="project-grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>E-Commerce Interface</h3>
+                    <p>A fully responsive storefront built with modern CSS techniques and mobile-first design.</p>
+                    <a href="#" class="card-link">View Github →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Task Management App</h3>
+                    <p>A JavaScript-based productivity tool with local storage integration for data persistence.</p>
+                    <a href="#" class="card-link">Live Demo →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Data Visualization Dashboard</h3>
+                    <p>Interactive charts and graphs visualizing real-time weather API data.</p>
+                    <a href="#" class="card-link">View Case Study →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="subject" placeholder="Subject" required>
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="socials">
+            <a href="linkedin.com">LinkedIn</a>
+            <a href="github.com">GitHub</a>
+        </div>
+    </section>
+
+    <script>
+        // Form Validation & Submission Handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            alert("Thank you! Your message has been 'sent' (this is a static demo).");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
